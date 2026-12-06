@@ -21,7 +21,7 @@ git clone https://github.com/konradzdeb/CM4126-caries-classification.git
 cd CM4126-caries-classification
 uv sync
 # Optional run notebook
-# uv run --with jupyterlab jupyter lab KZ-CM4126-assessment.ipynb
+uv run --with jupyterlab jupyter lab KZ-CM4126-assessment.ipynb
 ```
 
 To run the notebook with pip on macOS or Linux, use Python 3.14 and install the packages from `requirements.txt` alongside JupyterLab.
@@ -33,7 +33,7 @@ python3.14 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt jupyterlab
 # Optional run notebook
-# jupyter lab KZ-CM4126-assessment.ipynb
+jupyter lab KZ-CM4126-assessment.ipynb
 ```
 
 ### Running in a fresh Docker container
