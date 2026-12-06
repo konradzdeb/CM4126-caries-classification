@@ -17,16 +17,45 @@ The analysis is delivered through a Jupyter Notebook utilising a common set of p
 The notebook uses a set of standard packages that are installable via [UV](https://docs.astral.sh/uv/) (recommended):
 
 ```shell
+git clone https://github.com/konradzdeb/CM4126-caries-classification.git
+cd CM4126-caries-classification
 uv sync
+# Optional run notebook
+# uv run --with jupyterlab jupyter lab KZ-CM4126-assessment.ipynb
 ```
 
-For convenience, `requirements.txt` is also available and can be used to set up the environment
+To run the notebook with pip on macOS or Linux, use Python 3.14 and install the packages from `requirements.txt` alongside JupyterLab.
 
 ```shell
+git clone https://github.com/konradzdeb/CM4126-caries-classification.git
+cd CM4126-caries-classification
 python3.14 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt jupyterlab
+# Optional run notebook
+# jupyter lab KZ-CM4126-assessment.ipynb
 ```
+
+### Running in a fresh Docker container
+
+Start the container from your host terminal:
+
+```shell
+docker run -it -p 127.0.0.1:8888:8888 -w /work python:3.14-slim-bookworm bash
+```
+
+Inside the container, install Git, the system libraries used by OpenCV, and uv. Then clone the repository and start JupyterLab:
+
+```shell
+apt-get update && apt-get install -y --no-install-recommends git ca-certificates libgl1 libglib2.0-0 libgomp1
+python -m pip install uv
+git clone https://github.com/konradzdeb/CM4126-caries-classification.git
+cd CM4126-caries-classification
+uv sync --locked
+uv run --with jupyterlab jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root KZ-CM4126-assessment.ipynb
+```
+
+Open the `http://127.0.0.1:8888/...` link printed by JupyterLab in your host browser, including the token.
 
 ## Dataset
 
