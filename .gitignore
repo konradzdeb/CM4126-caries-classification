@@ -240,3 +240,6 @@ tmp/*
 # Data files
 data/*
 notebooks/data/*
+
+# Moodle submission link
+/repository-link.txt
